@@ -1,0 +1,40 @@
+/* SIRME - estilos basicos */
+body {
+    background-color: #f4f6f9;
+}
+
+.sirme-navbar {
+    background-color: #1b3a5b;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+.btn-primary {
+    background-color: #1b3a5b;
+    border-color: #1b3a5b;
+}
+
+.btn-primary:hover {
+    background-color: #16324f;
+    border-color: #16324f;
+}
+
+.navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.navbar-nav .nav-link:hover {
+    color: #fff;
+}
+
+a {
+    color: #1b3a5b;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block titulo %}Inicio - SIRME{% endblock %}
+
+{% block contenido %}
+<div class="card shadow-sm mb-4">
+    <div class="card-body p-4">
+        <h2 class="mb-3">Hola, {{ current_user.nombre }}!</h2>
+        <p class="text-muted">
+            Has iniciado sesion en <strong>SIRME</strong> con el rol de
+            <span class="badge bg-primary">{{ current_user.rol }}</span>.
+        </p>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body p-4">
+                <h5>Registrar horas</h5>
+                <p class="text-muted">Marca tu entrada, salida y pausas del dia.</p>
+                <a class="btn btn-primary" href="{{ url_for('horas.registrar') }}">
+                    Registrar ahora
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body p-4">
+                <h5>Mis registros</h5>
+                <p class="text-muted">Consulta tu historial y el total de horas trabajadas.</p>
+                <a class="btn btn-outline-primary" href="{{ url_for('horas.mis_registros') }}">
+                    Ver historial
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

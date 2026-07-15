@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block titulo %}Usuarios - SIRME{% endblock %}
+
+{% block contenido %}
+<div class="card shadow-sm">
+    <div class="card-body p-4">
+        <h3 class="mb-3">Usuarios registrados</h3>
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Nombre</th>
+                        <th>Usuario</th>
+                        <th>Correo</th>
+                        <th>Rol</th>
+                        <th>Estado</th>
+                        <th>Registrado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in usuarios %}
+                    <tr>
+                        <td>{{ u.id }}</td>
+                        <td>{{ u.nombre }}</td>
+                        <td>{{ u.username }}</td>
+                        <td>{{ u.correo }}</td>
+                        <td><span class="badge bg-secondary">{{ u.rol }}</span></td>
+                        <td>
+                            {% if u.activo %}
+                                <span class="badge bg-success">Activo</span>
+                            {% else %}
+                                <span class="badge bg-danger">Inactivo</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ u.fecha_creacion.strftime('%Y-%m-%d %H:%M') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
